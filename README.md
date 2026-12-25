@@ -4,7 +4,7 @@
 
 [Download v1.0.0 for Windows 11 x64](https://github.com/keithjasper83/USBMonitor/releases/tag/v1.0.0) · [Product website](https://keithjasper83.github.io/USBMonitorWebsite/) · [User guide](docs/USER_GUIDE.md) · [Contribute](CONTRIBUTING.md)
 
-[![USB Monitor in Windows showing a connected USB inventory and a live traffic graph](https://keithjasper83.github.io/USBMonitorWebsite/assets/windows.webp)](https://keithjasper83.github.io/USBMonitorWebsite/#interfaces)
+[![USB Monitor in Windows showing connected devices, negotiated speeds, and power columns](https://keithjasper83.github.io/USBMonitorWebsite/assets/windows.webp)](https://keithjasper83.github.io/USBMonitorWebsite/#interfaces)
 
 ## Why it exists
 
