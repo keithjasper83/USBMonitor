@@ -2,7 +2,7 @@
 
 **See what your USB ports are doing.** Compare the speed a device advertises, what its port supports, what Windows negotiated, and how much data is moving. USB Monitor brings those signals together in a Windows desktop app, an interactive terminal, and a scriptable CLI.
 
-[Download v1.0.0 for Windows 11 x64](https://github.com/keithjasper83/USBMonitor/releases/tag/v1.0.0) · [Product website](https://usbmonitor.kjdev.uk/) · [User guide](docs/USER_GUIDE.md) · [Contribute](CONTRIBUTING.md)
+[Download v1.0.0 for Windows 11](https://github.com/keithjasper83/USBMonitor/releases/tag/v1.0.0) · [Product website](https://usbmonitor.kjdev.uk/) · [User guide](docs/USER_GUIDE.md) · [Contribute](CONTRIBUTING.md)
 
 [![USB Monitor in Windows showing connected devices, negotiated speeds, and power columns](https://usbmonitor.kjdev.uk/assets/windows.webp)](https://usbmonitor.kjdev.uk/#interfaces)
 
@@ -17,14 +17,16 @@ A USB-C connector, a high-speed device rating, and a fast negotiated link are th
 
 ## Get started
 
-The v1.0.0 package targets **Windows 11 24H2 or later, x64**. Download and extract the whole ZIP. Keep the included runtime files next to `usb-monitor.exe`. Double-click the executable for the desktop UI, or run these from a terminal in the extracted folder.
+USB Monitor targets **Windows 11 24H2 or later**. Choose the [x64 MSI](https://github.com/keithjasper83/USBMonitor/releases/download/v1.0.0/USBMonitor-1.0.0-windows-x64.msi) for Intel or AMD PCs, or the [ARM64 MSI](https://github.com/keithjasper83/USBMonitor/releases/download/v1.0.0/USBMonitor-1.0.0-windows-arm64.msi) for Windows on Arm. The ARM64 installer is cross-built and has yet to be run on Arm hardware.
+
+The MSI requires administrator approval. It installs to `%ProgramFiles%\USB Monitor` by default, creates a Start menu shortcut, and appends the install folder to the system PATH. Open a new terminal afterwards. The [portable x64 ZIP](https://github.com/keithjasper83/USBMonitor/releases/download/v1.0.0/USBMonitor-1.0.0-windows-x64.zip) can be extracted anywhere writable. Keep its files together and run from the extracted folder or add that folder to PATH yourself.
 
 ```powershell
-.\usb-monitor.exe /GUI
-.\usb-monitor.exe /TUI
-.\usb-monitor.exe /CLI list --sort link --desc
-.\usb-monitor.exe /CLI details 'INSTANCE_ID_FROM_LIST'
-.\usb-monitor.exe /CLI watch --samples 5 --sort receive --desc
+usb-monitor /GUI
+usb-monitor /TUI
+usb-monitor /CLI list --sort link --desc
+usb-monitor /CLI details 'INSTANCE_ID_FROM_LIST'
+usb-monitor /CLI watch --samples 5 --sort receive --desc
 ```
 
 Click a desktop column heading to sort, and click again to reverse the direction. In the TUI, **↑/↓** selects a device, **←/→** changes the sort column, **S** flips the direction, **Space** toggles the graph, and **Enter** opens device details.
@@ -53,6 +55,8 @@ cmake -S . -B build-usb -DBUILD_TESTING=ON
 cmake --build build-usb --config Release
 ctest --test-dir build-usb -C Release --output-on-failure
 ```
+
+For an ARM64 build from x64 Windows, install Visual Studio’s C++ ARM64 build tools and use `/p:Platform=ARM64` with an installed ARM64-capable toolset. See [installer build instructions](installer/README.md) for MSI packaging.
 
 ## Roadmap and license
 

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package Name="USB Monitor" Manufacturer="Keith Jasper" Version="$(var.ProductVersion)"
+           UpgradeCode="2DC50DDD-9D0B-4FF6-94DB-012D61302682"
+           InstallerVersion="500" Scope="perMachine" Compressed="yes">
+    <MajorUpgrade AllowSameVersionUpgrades="yes"
+                  DowngradeErrorMessage="A newer version of USB Monitor is already installed." />
+    <MediaTemplate EmbedCab="yes" />
+    <Property Id="ARPURLINFOABOUT" Value="https://usbmonitor.kjdev.uk/" />
+    <Property Id="WINDOWSBUILD">
+      <RegistrySearch Id="WindowsBuildNumber" Root="HKLM" Key="SOFTWARE\Microsoft\Windows NT\CurrentVersion"
+                      Name="CurrentBuildNumber" Type="raw" Bitness="always64" />
+    </Property>
+    <Launch Condition="Installed OR WINDOWSBUILD &gt;= 26100"
+            Message="USB Monitor requires Windows 11 version 24H2 or later." />
+
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="INSTALLFOLDER" Name="USB Monitor" />
+    </StandardDirectory>
+
+    <Component Id="MainExecutable" Directory="INSTALLFOLDER" Guid="*">
+      <File Id="MonitorExe" Source="!(bindpath.payload)\usb-monitor.exe" KeyPath="yes" />
+      <Shortcut Id="StartMenuShortcut" Directory="ProgramMenuFolder" Name="USB Monitor"
+                Target="[#MonitorExe]" WorkingDirectory="INSTALLFOLDER" Arguments="/GUI" />
+      <Environment Id="MonitorPath" Name="PATH" Value="[INSTALLFOLDER]" Action="set"
+                   Part="last" System="yes" Permanent="no" />
+    </Component>
+
+    <Feature Id="Monitor" Title="USB Monitor" Level="1">
+      <ComponentRef Id="MainExecutable" />
+      <Files Directory="INSTALLFOLDER" Include="!(bindpath.payload)\**">
+        <Exclude Files="!(bindpath.payload)\usb-monitor.exe" />
+      </Files>
+    </Feature>
+  </Package>
+</Wix>

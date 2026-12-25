@@ -4,7 +4,11 @@
 
 ## Install and launch
 
-Extract the **Windows x64 ZIP** into a folder you can write to. Run `usb-monitor.exe` from Explorer for WinUI. Use a terminal in the extracted directory for CLI or TUI mode. The v1.0.0 package targets Windows 11 24H2 and later. Keep the Windows App SDK runtime files in the same directory as the executable.
+Choose the architecture under **Settings → System → About → System type**. Use the x64 MSI for Intel or AMD and the ARM64 MSI for Windows on Arm. The ARM64 build is a native cross-build and has yet to be run on Arm hardware.
+
+Run the MSI and approve the administrator prompt. The default folder is `%ProgramFiles%\USB Monitor`. The installer adds a Start menu shortcut and appends the folder to the system PATH. Open a new PowerShell or Command Prompt and run `Get-Command usb-monitor` in PowerShell or `where usb-monitor` in Command Prompt. Uninstall through **Settings → Apps → Installed apps**.
+
+For the portable x64 ZIP, extract the full folder anywhere writable and keep the runtime files beside the executable. In PowerShell, run `.\usb-monitor.exe` from that folder, or add the **folder** to PATH in Windows Environment Variables and start a new terminal. The release targets Windows 11 24H2 and later.
 
 | Launch | Behavior |
 | --- | --- |
