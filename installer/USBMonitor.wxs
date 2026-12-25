@@ -3,7 +3,7 @@
   <Package Name="USB Monitor" Manufacturer="Keith Jasper" Version="$(var.ProductVersion)"
            UpgradeCode="2DC50DDD-9D0B-4FF6-94DB-012D61302682"
            InstallerVersion="500" Scope="perMachine" Compressed="yes">
-    <MajorUpgrade AllowSameVersionUpgrades="yes"
+    <MajorUpgrade Schedule="afterInstallInitialize" AllowSameVersionUpgrades="yes"
                   DowngradeErrorMessage="A newer version of USB Monitor is already installed." />
     <MediaTemplate EmbedCab="yes" />
     <Property Id="ARPURLINFOABOUT" Value="https://usbmonitor.kjdev.uk/" />
