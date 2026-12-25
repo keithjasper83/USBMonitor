@@ -1,0 +1,12 @@
+Windows desktop build and runtime dependencies
+
+Microsoft.Windows.CppWinRT 2.0.250303.1
+https://www.nuget.org/packages/Microsoft.Windows.CppWinRT/2.0.250303.1
+
+Microsoft.WindowsAppSDK 1.8.260921001
+https://www.nuget.org/packages/Microsoft.WindowsAppSDK/1.8.260921001
+
+The self-contained Windows release includes Windows App SDK runtime files.
+See the licenses directory in the release ZIP for license terms and notices
+from the SDK, C++/WinRT, and associated NuGet packages. These components retain
+their respective licenses.
