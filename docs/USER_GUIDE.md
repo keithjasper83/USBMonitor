@@ -1,6 +1,6 @@
 # USB Monitor user guide
 
-[Download v1.0.0](https://github.com/keithjasper83/USBMonitor/releases/tag/v1.0.0) · [Product website](https://keithjasper83.github.io/USBMonitorWebsite/) · [Source README](../README.md)
+[Download v1.0.0](https://github.com/keithjasper83/USBMonitor/releases/tag/v1.0.0) · [Product website](https://usbmonitor.kjdev.uk/) · [Source README](../README.md)
 
 ## Install and launch
 

@@ -2,9 +2,9 @@
 
 **See what your USB ports are doing.** Compare the speed a device advertises, what its port supports, what Windows negotiated, and how much data is moving. USB Monitor brings those signals together in a Windows desktop app, an interactive terminal, and a scriptable CLI.
 
-[Download v1.0.0 for Windows 11 x64](https://github.com/keithjasper83/USBMonitor/releases/tag/v1.0.0) · [Product website](https://keithjasper83.github.io/USBMonitorWebsite/) · [User guide](docs/USER_GUIDE.md) · [Contribute](CONTRIBUTING.md)
+[Download v1.0.0 for Windows 11 x64](https://github.com/keithjasper83/USBMonitor/releases/tag/v1.0.0) · [Product website](https://usbmonitor.kjdev.uk/) · [User guide](docs/USER_GUIDE.md) · [Contribute](CONTRIBUTING.md)
 
-[![USB Monitor in Windows showing connected devices, negotiated speeds, and power columns](https://keithjasper83.github.io/USBMonitorWebsite/assets/windows.webp)](https://keithjasper83.github.io/USBMonitorWebsite/#interfaces)
+[![USB Monitor in Windows showing connected devices, negotiated speeds, and power columns](https://usbmonitor.kjdev.uk/assets/windows.webp)](https://usbmonitor.kjdev.uk/#interfaces)
 
 ## Why it exists
 
@@ -35,7 +35,7 @@ Click a desktop column heading to sort, and click again to reverse the direction
 
 **Bus max (mA)** is the active USB configuration’s advertised maximum bus current. The power column also indicates self-power capability. The Windows hub query does not supply live electrical readings or negotiated USB-C Power Delivery contracts.
 
-See the [user guide](docs/USER_GUIDE.md) for command syntax, troubleshooting workflows, graphs, power, and interpretation. The [website comparison](https://keithjasper83.github.io/USBMonitorWebsite/#comparison) explains where USB Monitor fits alongside USBView, USBTreeView, USBDeview, and protocol analyzers.
+See the [user guide](docs/USER_GUIDE.md) for command syntax, troubleshooting workflows, graphs, power, and interpretation. The [website comparison](https://usbmonitor.kjdev.uk/#comparison) explains where USB Monitor fits alongside USBView, USBTreeView, USBDeview, and protocol analyzers.
 
 ## Build from source
 
@@ -56,4 +56,4 @@ ctest --test-dir build-usb -C Release --output-on-failure
 
 ## Roadmap and license
 
-The [roadmap](https://keithjasper83.github.io/USBMonitorWebsite/#roadmap) covers proposed snapshot comparison, filtering, and broader hardware coverage. Issues and source contributions are welcome. USB Monitor is [MIT licensed](LICENSE). See [third-party notices](THIRD_PARTY_NOTICES) for its Windows runtime dependencies.
+The [roadmap](https://usbmonitor.kjdev.uk/#roadmap) covers proposed snapshot comparison, filtering, and broader hardware coverage. Issues and source contributions are welcome. USB Monitor is [MIT licensed](LICENSE). See [third-party notices](THIRD_PARTY_NOTICES) for its Windows runtime dependencies.
